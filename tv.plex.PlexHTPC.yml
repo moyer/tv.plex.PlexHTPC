@@ -24,6 +24,10 @@ cleanup:
   - /bin/jpegtran
   - /bin/rdjpgcom
   - /bin/tjbench
+  - /bin/unsquashfs
+  - /bin/mksquashfs
+  - /bin/sqfscat
+  - /bin/sqfstar
   - /bin/wrjpgcom
   - /lib/cmake
   - /share/doc
@@ -32,6 +36,8 @@ cleanup:
   - "*.a"
   - "*.la"
 modules:
+  - shared-modules/squashfs-tools/squashfs-tools.json
+
   - name: plex-metadata
     buildsystem: simple
     build-commands:
