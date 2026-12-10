@@ -118,7 +118,10 @@ modules:
   - name: plex-binaries
     buildsystem: simple
     build-commands:
-      - cp -a * /app
+      - unsquashfs -no-progress -d snap plex-htpc.snap Plex.sh bin lib plugins qml resources data-dir usr/lib/x86_64-linux-gnu/libwebp.so.6.0.2
+      - cp -a snap/bin snap/lib snap/plugins snap/qml snap/resources snap/data-dir /app
+      - install -Dm755 snap/Plex.sh /app/Plex.sh
+      - install -Dm644 snap/usr/lib/x86_64-linux-gnu/libwebp.so.6.0.2 /app/lib/libwebp.so.6
       - sed -i 's/BASE_DIR=\$(dirname "\$(readlink -f "\$0")")/BASE_DIR=\$(dirname "\$(readlink -f "\$0")")\/../g' /app/Plex.sh
       - sed -i 's/"\$BASE_DIR"\/bin\/Plex/"\$BASE_DIR"\/bin\/plex-bin/g' /app/Plex.sh
       - mv /app/bin/Plex /app/bin/plex-bin
@@ -133,6 +136,7 @@ modules:
       - /lib/libva.so*
       - /lib/libva-*.so*
     sources:
-      - type: archive
-        url: https://artifacts.plex.tv/plex-htpc-stable/1.71.1.346-f62ce923/linux/PlexHTPC-1.71.1.346-f62ce923-linux-x86_64.tar.bz2
-        sha256: ea1baab13c406272ace83e9407c59f647b8367b6067ef3bf2983470b67a9eb9d
+      - type: file
+        url: https://api.snapcraft.io/api/v1/snaps/download/81OP06hEXlwmMrpMAhe5hyLy5bQ9q6Kz_73.snap
+        sha256: e94d19e92fc2a51f01714874d0af9cc7decc8314cd7db35b69cddb1ff9727660
+        dest-filename: plex-htpc.snap
